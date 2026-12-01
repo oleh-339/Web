@@ -1,7 +1,7 @@
 /* Секція "Про нас" із градієнтним фоном */
 .about-section {
   padding: 60px 40px;
-  background: linear-gradient(180deg, var(--bg) 0%, #120e24 100%);
+  background: var(--bg);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }

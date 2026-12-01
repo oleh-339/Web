@@ -13,24 +13,75 @@ const products = [
     title: "NeuroEdge Base Capsule",
     category: "Wearable EMG",
     price: 1499,
+    inStock: true,
     description: "Компактний ЕМГ-трекер для апаратної фіксації м'язової відмови та контролю гіпертрофії.",
-    image: "/images/capsule169.png"
+    image: "/images/capsule169.png",
+    variants: [
+      {
+        name: "Obsidian Black",
+        hex: "#18181b",
+        image: "/images/capsule169.png",
+        inStock: true
+      },
+      {
+        name: "Cyber Green",
+        hex: "#00ff88",
+        image: "/images/capsule169-green.png",
+        inStock: true
+      },
+      {
+        name: "Neon Purple",
+        hex: "#a855f7",
+        image: "/images/capsule169-purple.png",
+        inStock: false
+      }
+    ]
   },
   {
     id: 2,
     title: "NeuroEdge Pro Module",
     category: "Wearable EMG",
     price: 2999,
+    inStock: true,
     description: "Розширена версія з підтримкою високоточного фільтрування шумів, додатковими режимами телеметрії та покращеним акумулятором.",
-    image: "/images/in-progress.jpeg"
+    image: "/images/capcule-pro.png",
+    variants: [
+      {
+        name: "Obsidian Black",
+        hex: "#18181b",
+        image: "/images/capcule-pro.png",
+        inStock: true
+      },
+      {
+        name: "Cyber Green",
+        hex: "#00ff88",
+        image: "/images/capcule-pro-green.png",
+        inStock: false
+      }
+    ]
   },
   {
     id: 3,
     title: "NeuroEdge Pro Kit",
     category: "Development Kit",
     price: 2200,
+    inStock: false,
     description: "Повний набір: капсула, комплект гідрогелевих електродів, зарядний кабель та модуль зв'язку.",
-    image: "/images/in-progress.jpeg"
+    image: "/images/in-progress.jpeg",
+    variants: [
+      {
+        name: "Obsidian Black",
+        hex: "#18181b",
+        image: "/images/in-progress.jpeg",
+        inStock: true
+      },
+      {
+        name: "Neon Purple",
+        hex: "#a855f7",
+        image: "/images/in-progress.jpeg",
+        inStock: true
+      }
+    ]
   }
 ];
 

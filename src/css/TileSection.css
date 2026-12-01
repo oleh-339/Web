@@ -30,7 +30,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s, border-color 0.25s;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 /* Ефект підняття картки товару при наведенні */
@@ -38,6 +39,10 @@
   border-color: var(--purple);
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(168, 85, 247, 0.15);
+}
+
+.product-card.card-out-of-stock .product-img {
+  filter: grayscale(0.6) opacity(0.75);
 }
 
 /* Обгортка для зображення товару */
@@ -58,7 +63,7 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(10, 8, 18, 0.85);
+  background: rgba(19, 15, 34, 0.88);
   color: var(--green);
   font-size: 10px;
   font-weight: 700;
@@ -96,8 +101,87 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.product-actions .buy-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.add-cart-card-btn {
+  font-family: var(--font-sub);
+  font-size: 15px;
+  font-weight: 700;
+  background: rgba(0, 255, 136, 0.12);
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-cart-card-btn:hover {
+  background: var(--green);
+  color: var(--bg);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
+}
+
+.add-cart-card-btn.added {
+  background: var(--green);
+  color: var(--bg);
+}
+
+.card-buy-btn {
+  font-family: var(--font-sub);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: var(--green);
+  color: var(--bg);
+  border: 1px solid var(--green);
+  padding: 9px 16px;
+  min-width: 150px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-buy-btn:hover:not(:disabled) {
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
+}
+
+.card-buy-btn.added {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #ffffff;
+}
+
+.card-buy-btn.added:hover:not(:disabled) {
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.5);
+}
+
+.card-buy-btn.disabled,
+.card-buy-btn:disabled {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+  font-size: 14px;
 }
 
 /* Текст "Ціна" над самою сумою */
@@ -111,6 +195,51 @@
 .price-tag span {
   font-size: 18px;
   font-weight: 700;
+}
+
+/* Рядок кружечків кольорів під фото */
+.color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.color-swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12);
+}
+
+.color-swatch.active {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Закреслення кольору, якого немає в наявності */
+.color-swatch.out-of-stock {
+  opacity: 0.45;
+}
+
+.color-swatch.out-of-stock::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  right: -3px;
+  height: 2px;
+  background-color: #ef4444;
+  transform: translateY(-50%) rotate(-45deg);
+  border-radius: 2px;
 }
 
 /* Кнопка "Детальніше" у картці товару */

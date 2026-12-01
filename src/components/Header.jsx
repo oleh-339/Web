@@ -1,8 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
-import '../css/Header.css'; 
+import { useSelector } from 'react-redux';
+import '../css/Header.css';
 
 const Header = () => {
   const navigate = useNavigate();
+  const cartItems = useSelector((state) => state.items);
+
+  const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -14,15 +18,20 @@ const Header = () => {
     setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 50);
   };
 
+  const goToCart = () => {
+    scrollToTop();
+    navigate('/cart');
+  };
+
   return (
     <header className="header">
       <Link to="/" onClick={scrollToTop} className="logo-link">
         <div className="logo-wrapper">
-          <img 
-            src="/images/logo.png" 
-            alt="NeuroEdge Logo" 
-            className="logo-img" 
-            onError={(e) => { e.target.style.display = 'none'; }} 
+          <img
+            src="/images/logo.png"
+            alt="NeuroEdge Logo"
+            className="logo-img"
+            onError={(e) => { e.target.style.display = 'none'; }}
           />
         </div>
       </Link>
@@ -34,7 +43,9 @@ const Header = () => {
       </nav>
 
       <div className="header-actions">
-        <button className="cart-btn">🛒 Кошик (0)</button>
+        <button className="cart-btn" onClick={goToCart}>
+          🛒 Кошик ({totalCount})
+        </button>
       </div>
     </header>
   );

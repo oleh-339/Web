@@ -1,0 +1,168 @@
+.item-page {
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.item-back-link {
+  color: var(--green);
+  text-decoration: none;
+  margin-bottom: 20px;
+  display: inline-block;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.item-back-link:hover {
+  opacity: 0.8;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.item-image-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.item-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.item-category-badge {
+  background: rgba(168, 85, 247, 0.15);
+  color: var(--purple);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.item-title {
+  font-family: var(--font-cyber);
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.item-description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.item-option-group {
+  margin-bottom: 22px;
+}
+
+.item-option-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.item-option-label strong {
+  color: var(--text);
+  margin-left: 4px;
+}
+
+.item-out-note {
+  color: #ef4444;
+  margin-left: 10px;
+}
+
+/* Кнопки вибору модуля зв'язку (Bluetooth / Wi-Fi) */
+.connectivity-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.connectivity-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  min-width: 52px;
+  padding: 0 14px;
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.connectivity-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.connectivity-plus {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.connectivity-btn:hover {
+  border-color: var(--purple);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.connectivity-btn.active {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(0, 255, 136, 0.08);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.22);
+}
+
+/* Спливаюча підказка при наведенні */
+.connectivity-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  background: #1e1636;
+  color: var(--text);
+  border: 1px solid var(--green);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.connectivity-btn:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.item-price {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 26px 0 22px;
+  color: var(--green);
+}

@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Catalog from './pages/Catalog';
 import Item from './pages/Item';
+import Cart from './pages/Cart';
 import './App.css';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/catalog/:id" element={<Item />} />
+            <Route path="/cart" element={<Cart />} />
           </Routes>
         </main>
         <Footer />
