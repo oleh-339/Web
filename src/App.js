@@ -11,6 +11,22 @@ function App() {
   return (
     <Router>
       <div className="app-container">
+        <div className="snow-container" aria-hidden="true">
+          <span className="snowflake">❄</span>
+          <span className="snowflake">❅</span>
+          <span className="snowflake">❄</span>
+          <span className="snowflake">❅</span>
+          <span className="snowflake">❄</span>
+          <span className="snowflake">❅</span>
+          <span className="snowflake">❄</span>
+          <span className="snowflake">❅</span>
+          <span className="snowflake">❄</span>
+          <span className="snowflake">❅</span>
+          <span className="snowflake">❄</span>
+          <span className="snowflake">❅</span>
+          <span className="snowdrift" />
+        </div>
+
         <Header />
         <main>
           <Routes>

@@ -38,3 +38,52 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
+
+.snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -16px;
+  color: rgba(241, 245, 249, 0.65);
+  font-size: 9px;
+  user-select: none;
+  animation: snow-fall 5.5s linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 8%; animation-delay: -0.5s; animation-duration: 5s; }
+.snowflake:nth-child(2) { left: 16%; animation-delay: -2.2s; animation-duration: 6.2s; font-size: 7px; }
+.snowflake:nth-child(3) { left: 25%; animation-delay: -1.1s; animation-duration: 4.6s; }
+.snowflake:nth-child(4) { left: 34%; animation-delay: -3.8s; animation-duration: 5.8s; font-size: 11px; }
+.snowflake:nth-child(5) { left: 43%; animation-delay: -1.9s; animation-duration: 5.2s; }
+.snowflake:nth-child(6) { left: 52%; animation-delay: -4.4s; animation-duration: 6.5s; font-size: 7px; }
+.snowflake:nth-child(7) { left: 61%; animation-delay: -0.8s; animation-duration: 4.8s; }
+.snowflake:nth-child(8) { left: 70%; animation-delay: -3.1s; animation-duration: 5.6s; font-size: 10px; }
+.snowflake:nth-child(9) { left: 78%; animation-delay: -2.6s; animation-duration: 5.1s; }
+.snowflake:nth-child(10) { left: 85%; animation-delay: -4.9s; animation-duration: 6s; font-size: 7px; }
+.snowflake:nth-child(11) { left: 91%; animation-delay: -1.4s; animation-duration: 4.9s; }
+.snowflake:nth-child(12) { left: 96%; animation-delay: -3.5s; animation-duration: 5.7s; font-size: 10px; }
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-16px);
+  }
+  100% {
+    transform: translateY(105vh);
+  }
+}
+
+.snowdrift {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -10px;
+  height: 24px;
+  background: rgba(241, 245, 249, 0.74);
+  border-radius: 60% 40% 0 0 / 22px 16px 0 0;
+}

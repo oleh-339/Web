@@ -28,7 +28,6 @@ const cartReducer = (state = initialState, action) => {
       const connectivity = options.connectivity || 'BLE 5.2';
       const cartItemId = `${product.id}_${color}_${connectivity}`;
 
-      // Якщо цей варіант товару вже є у кошику, видаляємо його (Toggle-логіка)
       const existingIndex = state.items.findIndex(
         (item) => item.cartItemId === cartItemId
       );
@@ -40,7 +39,6 @@ const cartReducer = (state = initialState, action) => {
         };
       }
 
-      // Розрахунок додаткової вартості за Wi-Fi
       const priceOffset = connectivity === 'BLE + Wi-Fi Direct' ? 500 : 0;
       const finalPrice = product.price + priceOffset;
 

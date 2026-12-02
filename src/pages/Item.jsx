@@ -81,7 +81,6 @@ const Item = () => {
   const variants = product.variants?.length ? product.variants : [selectedVariant];
   const isAvailable = product.inStock !== false && selectedVariant.inStock;
 
-  // Рахуємо ціну з урахуванням модуля
   const priceOffset = selectedConnectivity === 'BLE + Wi-Fi Direct' ? 500 : 0;
   const currentPrice = product.price + priceOffset;
 
