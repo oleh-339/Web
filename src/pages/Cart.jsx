@@ -1,6 +1,5 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
 import {
   incrementQuantity,
   decrementQuantity,
@@ -10,28 +9,16 @@ import {
 import "../css/Cart.css";
 
 const Cart = () => {
-  const cartItems = useSelector((state) => state.items);
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const [promoInput, setPromoInput] = useState("");
-  const [discountApplied, setDiscountApplied] = useState(false);
+  const cartItems = useSelector((state) => state.items || []);
+  const dispatch = useDispatch();
 
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
   const totalQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const discountAmount = discountApplied ? Math.round(subtotal * 0.2) : 0;
-  const finalTotal = subtotal - discountAmount;
-
-  const handleApplyPromo = (e) => {
-    e.preventDefault();
-    if (promoInput.trim().toUpperCase() === "IOT2025") {
-      setDiscountApplied(true);
-    } else {
-      alert("Невірний промокод");
-    }
-  };
 
   if (cartItems.length === 0) {
     return (
@@ -80,7 +67,7 @@ const Cart = () => {
                     <strong>{item.options?.color || "Obsidian Black"}</strong>
                   </span>
                   <span>
-                    Модуль зв'язку:{" "}
+                    Модуль зв&apos;язку:{" "}
                     <strong>
                       {item.options?.connectivity ||
                         item.options?.kit ||
@@ -137,34 +124,14 @@ const Cart = () => {
             <span>{subtotal} UAH</span>
           </div>
 
-          {discountApplied && (
-            <div className="summary-row discount-row">
-              <span>Знижка (IOT2025 -20%):</span>
-              <span>−{discountAmount} UAH</span>
-            </div>
-          )}
-
-          <form className="promo-form" onSubmit={handleApplyPromo}>
-            <input
-              type="text"
-              placeholder="Промокод"
-              value={promoInput}
-              onChange={(e) => setPromoInput(e.target.value)}
-              disabled={discountApplied}
-            />
-            <button type="submit" disabled={discountApplied}>
-              {discountApplied ? "✓" : "OK"}
-            </button>
-          </form>
-
           <div className="summary-total">
             <span>До сплати:</span>
-            <span>{finalTotal} UAH</span>
+            <span>{subtotal} UAH</span>
           </div>
 
           <button
             className="buy-btn checkout-btn"
-            onClick={() => alert("Перехід до оформлення замовлення!")}
+            onClick={() => navigate("/checkout")}
           >
             Оформити замовлення
           </button>

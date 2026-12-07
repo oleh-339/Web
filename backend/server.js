@@ -44,18 +44,18 @@ const products = [
     price: 2999,
     inStock: true,
     description: "Розширена версія з підтримкою високоточного фільтрування шумів, додатковими режимами телеметрії та покращеним акумулятором.",
-    image: "/images/capcule-pro.png",
+    image: "/images/capsule-pro.png",
     variants: [
       {
         name: "Obsidian Black",
         hex: "#18181b",
-        image: "/images/capcule-pro.png",
+        image: "/images/capsule-pro.png",
         inStock: true
       },
       {
         name: "Cyber Green",
         hex: "#00ff88",
-        image: "/images/capcule-pro-green.png",
+        image: "/images/capsule-pro-green.png",
         inStock: false
       }
     ]

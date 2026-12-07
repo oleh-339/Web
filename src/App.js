@@ -5,28 +5,14 @@ import Home from './pages/Home';
 import Catalog from './pages/Catalog';
 import Item from './pages/Item';
 import Cart from './pages/Cart';
+import Checkout from "./pages/Checkout";
+import Success from "./pages/Success";
 import './App.css';
 
 function App() {
   return (
     <Router>
       <div className="app-container">
-        <div className="snow-container" aria-hidden="true">
-          <span className="snowflake">❄</span>
-          <span className="snowflake">❅</span>
-          <span className="snowflake">❄</span>
-          <span className="snowflake">❅</span>
-          <span className="snowflake">❄</span>
-          <span className="snowflake">❅</span>
-          <span className="snowflake">❄</span>
-          <span className="snowflake">❅</span>
-          <span className="snowflake">❄</span>
-          <span className="snowflake">❅</span>
-          <span className="snowflake">❄</span>
-          <span className="snowflake">❅</span>
-          <span className="snowdrift" />
-        </div>
-
         <Header />
         <main>
           <Routes>
@@ -34,6 +20,8 @@ function App() {
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/catalog/:id" element={<Item />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/success" element={<Success />} />
           </Routes>
         </main>
         <Footer />
