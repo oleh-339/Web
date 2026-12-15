@@ -8,16 +8,39 @@ const TileSection = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-const categories = ['All', 'Wearable EMG', 'Development Kit'];
+  const categories = ['All', 'Wearable EMG', 'Development Kit'];
 
   useEffect(() => {
+    let isActive = true;
     setLoading(true);
+    setError(null);
 
-    fetchProducts(selectedCategory, searchQuery)
-      .then((data) => setProducts(data))
-      .catch((error) => console.error('Помилка завантаження товарів:', error))
-      .finally(() => setLoading(false));
+    const timer = setTimeout(() => {
+      fetchProducts(selectedCategory, searchQuery)
+        .then((data) => {
+          if (isActive) {
+            setProducts(data);
+          }
+        })
+        .catch((err) => {
+          console.error('Помилка завантаження товарів:', err);
+          if (isActive) {
+            setError('Не вдалося завантажити товари. Перевірте, чи запущено сервер.');
+          }
+        })
+        .finally(() => {
+          if (isActive) {
+            setLoading(false);
+          }
+        });
+    }, 250);
+
+    return () => {
+      isActive = false;
+      clearTimeout(timer);
+    };
   }, [selectedCategory, searchQuery]);
 
   return (
@@ -25,15 +48,15 @@ const categories = ['All', 'Wearable EMG', 'Development Kit'];
       <h2 className="section-title">Каталог пристроїв</h2>
 
       <div className="catalog-filters">
-        <input 
-          type="text" 
-          placeholder="Пошук пристроїв..." 
+        <input
+          type="text"
+          placeholder="Пошук пристроїв..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="catalog-search-input"
         />
 
-        <select 
+        <select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
           className="catalog-select"
@@ -48,6 +71,10 @@ const categories = ['All', 'Wearable EMG', 'Development Kit'];
 
       {loading ? (
         <Loader />
+      ) : error ? (
+        <p style={{ textAlign: 'center', color: '#ff6b6b', fontSize: '18px', marginTop: '40px' }}>
+          {error}
+        </p>
       ) : products.length > 0 ? (
         <div className="tile-grid">
           {products.map((item) => (

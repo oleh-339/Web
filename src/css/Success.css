@@ -1,0 +1,111 @@
+.success-page {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: var(--bg);
+  color: #f8fafc;
+}
+
+.success-card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--panel);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.success-badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green) 0%, var(--purple) 100%);
+  color: var(--bg);
+  font-size: 2.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.35);
+}
+
+.success-title {
+  font-size: 1.85rem;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.success-subtitle {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+
+.success-details {
+  background: var(--bg);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.success-details__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.success-details__row--total {
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(168, 85, 247, 0.25);
+  font-size: 1.05rem;
+}
+
+.success-highlight {
+  color: var(--green);
+}
+
+.success-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.success-btn-primary,
+.success-btn-secondary {
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.success-btn-primary {
+  background: linear-gradient(135deg, var(--green) 0%, var(--purple) 100%);
+  color: #0f0b1d;
+}
+
+.success-btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #ffffff;
+}
+
+.success-btn-primary:hover,
+.success-btn-secondary:hover {
+  transform: translateY(-2px);
+}
