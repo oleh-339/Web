@@ -1,10 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { clearAuthUser, getAuthEmail } from '../utils/auth';
 import '../css/Header.css';
 
 const Header = () => {
   const navigate = useNavigate();
   const cartItems = useSelector((state) => state.items);
+  const userEmail = getAuthEmail();
 
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -21,6 +23,11 @@ const Header = () => {
   const goToCart = () => {
     scrollToTop();
     navigate('/cart');
+  };
+
+  const handleLogout = () => {
+    clearAuthUser();
+    navigate('/login', { replace: true });
   };
 
   return (
@@ -43,8 +50,14 @@ const Header = () => {
       </nav>
 
       <div className="header-actions">
+        {userEmail && <span className="header-user-email">{userEmail}</span>}
+
         <button className="cart-btn" onClick={goToCart}>
           🛒 Кошик ({totalCount})
+        </button>
+
+        <button type="button" className="logout-btn" onClick={handleLogout}>
+          Вийти
         </button>
       </div>
     </header>

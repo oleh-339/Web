@@ -1,7 +1,10 @@
 const FIELD_LABELS = {
+  name: "Ім'я",
   firstName: "Ім'я",
   lastName: "Прізвище",
   email: "Електронна пошта",
+  password: "Пароль",
+  confirmPassword: "Повторіть пароль",
   phone: "Номер телефону",
   city: "Місто доставки",
   postOffice: "Відділення Нової Пошти",

@@ -1,5 +1,5 @@
-const express = require('express');
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
 
 const app = express();
 const PORT = 5000;
@@ -14,28 +14,29 @@ const products = [
     category: "Wearable EMG",
     price: 1499,
     inStock: true,
-    description: "Компактний ЕМГ-трекер для апаратної фіксації м'язової відмови та контролю гіпертрофії.",
+    description:
+      "Компактний ЕМГ-трекер для апаратної фіксації м'язової відмови та контролю гіпертрофії.",
     image: "/images/capsule169.png",
     variants: [
       {
         name: "Obsidian Black",
         hex: "#18181b",
         image: "/images/capsule169.png",
-        inStock: true
+        inStock: true,
       },
       {
         name: "Cyber Green",
         hex: "#00ff88",
         image: "/images/capsule169-green.png",
-        inStock: true
+        inStock: true,
       },
       {
         name: "Neon Purple",
         hex: "#a855f7",
         image: "/images/capsule169-purple.png",
-        inStock: false
-      }
-    ]
+        inStock: false,
+      },
+    ],
   },
   {
     id: 2,
@@ -43,22 +44,23 @@ const products = [
     category: "Wearable EMG",
     price: 2999,
     inStock: true,
-    description: "Розширена версія з підтримкою високоточного фільтрування шумів, додатковими режимами телеметрії та покращеним акумулятором.",
+    description:
+      "Розширена версія з підтримкою високоточного фільтрування шумів, додатковими режимами телеметрії та покращеним акумулятором.",
     image: "/images/capsule-pro.png",
     variants: [
       {
         name: "Obsidian Black",
         hex: "#18181b",
         image: "/images/capsule-pro.png",
-        inStock: true
+        inStock: true,
       },
       {
         name: "Cyber Green",
         hex: "#00ff88",
         image: "/images/capsule-pro-green.png",
-        inStock: false
-      }
-    ]
+        inStock: false,
+      },
+    ],
   },
   {
     id: 3,
@@ -66,40 +68,54 @@ const products = [
     category: "Development Kit",
     price: 2200,
     inStock: false,
-    description: "Повний набір: капсула, комплект гідрогелевих електродів, зарядний кабель та модуль зв'язку.",
+    description:
+      "Повний набір: капсула, комплект гідрогелевих електродів, зарядний кабель та модуль зв'язку.",
     image: "/images/in-progress.jpeg",
     variants: [
       {
         name: "Obsidian Black",
         hex: "#18181b",
         image: "/images/in-progress.jpeg",
-        inStock: true
+        inStock: true,
       },
       {
         name: "Neon Purple",
         hex: "#a855f7",
         image: "/images/in-progress.jpeg",
-        inStock: true
-      }
-    ]
-  }
+        inStock: true,
+      },
+    ],
+  },
 ];
 
-app.get('/api/products', (req, res) => {
+// Імітація бази зареєстрованих користувачів
+const users = [
+  {
+    id: 1,
+    name: "Олег Мищишин",
+    email: "oleh@lpnu.ua",
+    password: "Password123",
+  },
+];
+
+app.get("/api/products", (req, res) => {
   const { category, search } = req.query;
 
   setTimeout(() => {
     let result = products;
 
-    if (category && category !== 'All') {
-      result = result.filter(p => p.category.toLowerCase() === category.toLowerCase());
+    if (category && category !== "All") {
+      result = result.filter(
+        (p) => p.category.toLowerCase() === category.toLowerCase(),
+      );
     }
 
     if (search) {
       const searchLower = search.toLowerCase();
-      result = result.filter(p => 
-        p.title.toLowerCase().includes(searchLower) || 
-        p.description.toLowerCase().includes(searchLower)
+      result = result.filter(
+        (p) =>
+          p.title.toLowerCase().includes(searchLower) ||
+          p.description.toLowerCase().includes(searchLower),
       );
     }
 
@@ -107,17 +123,89 @@ app.get('/api/products', (req, res) => {
   }, 333);
 });
 
-app.get('/api/products/:id', (req, res) => {
-  const productId = parseInt(req.params.id);
-  
+app.get("/api/products/:id", (req, res) => {
+  const productId = parseInt(req.params.id, 10);
+
   setTimeout(() => {
-    const product = products.find(p => p.id === productId);
+    const product = products.find((p) => p.id === productId);
     if (product) {
       res.json(product);
     } else {
-      res.status(404).json({ message: 'Товар не знайдено' });
+      res.status(404).json({ message: "Товар не знайдено" });
     }
   }, 600);
+});
+
+// Реєстрація користувача
+app.post("/api/register", (req, res) => {
+  const { name, email, password } = req.body;
+
+  setTimeout(() => {
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "Усі поля є обов'язковими" });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = users.find(
+      (u) => u.email.toLowerCase() === normalizedEmail,
+    );
+
+    if (existingUser) {
+      return res
+        .status(409)
+        .json({ message: "Користувач із такою електронною поштою вже існує" });
+    }
+
+    const newUser = {
+      id: users.length + 1,
+      name: name.trim(),
+      email: normalizedEmail,
+      password,
+    };
+
+    users.push(newUser);
+
+    return res.status(201).json({
+      message: "Реєстрація успішна",
+      user: {
+        id: newUser.id,
+        name: newUser.name,
+        email: newUser.email,
+      },
+    });
+  }, 400);
+});
+
+// Вхід користувача
+app.post("/api/login", (req, res) => {
+  const { email, password } = req.body;
+
+  setTimeout(() => {
+    if (!email || !password) {
+      return res.status(400).json({ message: "Введіть email та пароль" });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = users.find(
+      (u) =>
+        u.email.toLowerCase() === normalizedEmail && u.password === password,
+    );
+
+    if (!user) {
+      return res
+        .status(401)
+        .json({ message: "Невірна електронна пошта або пароль" });
+    }
+
+    return res.json({
+      message: "Вхід успішний",
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  }, 400);
 });
 
 app.listen(PORT, () => {
