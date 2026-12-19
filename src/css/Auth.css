@@ -128,3 +128,26 @@
 .auth-demo-hint strong {
   color: var(--text);
 }
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 24px 16px;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+    border-radius: 14px;
+  }
+
+  .auth-brand__logo {
+    height: 34px;
+  }
+
+  .auth-brand__name {
+    font-size: 20px;
+  }
+
+  .auth-title {
+    font-size: 21px;
+  }
+}

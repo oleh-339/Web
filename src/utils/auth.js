@@ -1,7 +1,8 @@
 export const AUTH_EMAIL_KEY = 'neuroedge_user_email';
-export const AUTH_NAME_KEY = 'neuroedge_user_name';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Єдиний регулярний вираз для перевірки email:
+// використовується у Yup-схемах (Login, Register, Checkout) і для перевірки значення в localStorage
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const getAuthEmail = () => {
   try {
@@ -20,14 +21,11 @@ export const isAuthenticated = () => {
   return Boolean(getAuthEmail());
 };
 
-export const saveAuthUser = ({ email, name }) => {
+// У localStorage зберігаємо лише email
+export const saveAuthUser = ({ email }) => {
   localStorage.setItem(AUTH_EMAIL_KEY, email.trim());
-  if (name) {
-    localStorage.setItem(AUTH_NAME_KEY, name.trim());
-  }
 };
 
 export const clearAuthUser = () => {
   localStorage.removeItem(AUTH_EMAIL_KEY);
-  localStorage.removeItem(AUTH_NAME_KEY);
-};  
+};

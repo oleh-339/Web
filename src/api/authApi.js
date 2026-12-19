@@ -1,6 +1,5 @@
 import axios from 'axios';
-
-const API_BASE_URL = 'http://localhost:5000/api';
+import { API_BASE_URL } from './config';
 
 export const loginUser = async (credentials) => {
   const response = await axios.post(`${API_BASE_URL}/login`, credentials);

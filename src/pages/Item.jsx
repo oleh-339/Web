@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProductById } from '../api/productsApi';
@@ -44,15 +44,20 @@ const Item = () => {
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [errorType, setErrorType] = useState(null); // 'notFound' | 'network' | null
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [selectedConnectivity, setSelectedConnectivity] = useState(
     CONNECTIVITY_OPTIONS[0].id
   );
 
   useEffect(() => {
+    let isActive = true;
     setLoading(true);
+    setErrorType(null);
+
     fetchProductById(id)
       .then((data) => {
+        if (!isActive) return;
         setProduct(data);
         const variants = data.variants?.length
           ? data.variants
@@ -66,12 +71,33 @@ const Item = () => {
 
         setSelectedVariant(initialVariant);
       })
-      .catch((err) => console.error('Помилка завантаження товару:', err))
-      .finally(() => setLoading(false));
+      .catch((err) => {
+        console.error('Помилка завантаження товару:', err);
+        if (!isActive) return;
+        setProduct(null);
+        setSelectedVariant(null);
+        // 404 — товару немає, інакше — проблема з мережею/сервером
+        setErrorType(err.response?.status === 404 ? 'notFound' : 'network');
+      })
+      .finally(() => {
+        if (isActive) setLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
   }, [id, location.state]);
 
   if (loading) {
     return <Loader />;
+  }
+
+  if (errorType === 'network') {
+    return (
+      <h2 style={{ textAlign: 'center', padding: '100px', color: 'var(--text)' }}>
+        Не вдалося завантажити товар. Перевірте, чи запущено сервер.
+      </h2>
+    );
   }
 
   if (!product || !selectedVariant) {
@@ -81,8 +107,10 @@ const Item = () => {
   const variants = product.variants?.length ? product.variants : [selectedVariant];
   const isAvailable = product.inStock !== false && selectedVariant.inStock;
 
-  const priceOffset = selectedConnectivity === 'BLE + Wi-Fi Direct' ? 500 : 0;
-  const currentPrice = product.price + priceOffset;
+  const currentOption = CONNECTIVITY_OPTIONS.find(
+    (option) => option.id === selectedConnectivity
+  );
+  const currentPrice = product.price + currentOption.priceOffset;
 
   const currentCartItemId = `${product.id}_${selectedVariant.name}_${selectedConnectivity}`;
   const isInCart = cartItems.some((item) => item.cartItemId === currentCartItemId);
@@ -97,6 +125,7 @@ const Item = () => {
         addToCart(product, {
           color: selectedVariant.name,
           connectivity: selectedConnectivity,
+          priceOffset: currentOption.priceOffset,
           image: selectedVariant.image,
         })
       );
@@ -114,7 +143,10 @@ const Item = () => {
           <img
             src={selectedVariant.image || product.image}
             alt={product.title}
-            onError={(e) => { e.currentTarget.src = product.image; }}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = product.image;
+            }}
             style={{
               filter: !isAvailable ? 'grayscale(0.6) opacity(0.75)' : 'none',
             }}

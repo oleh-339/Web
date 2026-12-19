@@ -19,17 +19,26 @@ html {
 }
 
 /* Обнулення відступів та встановлення базового шрифту для всіх елементів */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: var(--font-main);
 }
 
 /* Налаштування фону сторінки та кольору тексту за замовчуванням */
 body {
   background: var(--bg);
   color: var(--text);
+  font-family: var(--font-main);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* Головний контейнер додатку (щоб футер притискався донизу, якщо мало контенту) */
@@ -37,4 +46,24 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+/* Базова кнопка (використовується на Home, у кошику тощо).
+   App.css підключається першим, тому стилі сторінок (.checkout-btn, .cart-back-btn) її перекривають */
+.buy-btn {
+  font-family: var(--font-sub);
+  font-size: 15px;
+  background: var(--border);
+  color: var(--green);
+  border: none;
+  padding: 8px 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.buy-btn:hover {
+  background: var(--purple);
+  color: #fff;
 }

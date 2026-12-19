@@ -407,18 +407,6 @@
   color: var(--green);
 }
 
-@media (max-width: 900px) {
-  .checkout-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .checkout-row-2 {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Фікс білого фону при автозаповненні браузером */
 .form-input:-webkit-autofill,
 .form-input:-webkit-autofill:hover,
@@ -428,4 +416,67 @@
   -webkit-text-fill-color: #f3f5f8 !important;
   caret-color: #f3f5f8;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-grid > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .checkout-page {
+    padding: 28px 14px 56px;
+  }
+
+  .checkout-empty-card {
+    padding: 28px 20px;
+  }
+
+  .checkout-title {
+    font-size: 1.55rem;
+  }
+
+  .checkout-form-card,
+  .checkout-summary-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .checkout-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-group {
+    min-width: 0;
+  }
+
+  .checkout-summary-item {
+    align-items: flex-start;
+  }
+
+  .checkout-summary-item__info {
+    min-width: 0;
+  }
+
+  .checkout-promo-input {
+    min-width: 0;
+  }
+
+  .checkout-promo-applied {
+    flex-wrap: wrap;
+  }
+
+  .checkout-totals__row--final {
+    font-size: 1.05rem;
+  }
+
+  .checkout-submit-btn {
+    padding: 13px 16px;
+  }
 }

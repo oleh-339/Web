@@ -8,6 +8,8 @@ import {
 } from "../redux/actions";
 import "../css/Cart.css";
 
+const FALLBACK_IMAGE = "/images/in-progress.jpeg";
+
 const Cart = () => {
   const navigate = useNavigate();
 
@@ -54,6 +56,10 @@ const Cart = () => {
                 src={item.image}
                 alt={item.title}
                 className="cart-item-img"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = FALLBACK_IMAGE;
+                }}
               />
 
               <div className="cart-item-details">
@@ -69,9 +75,7 @@ const Cart = () => {
                   <span>
                     Модуль зв&apos;язку:{" "}
                     <strong>
-                      {item.options?.connectivity ||
-                        item.options?.kit ||
-                        "BLE 5.2"}
+                      {item.options?.connectivity || "BLE 5.2"}
                     </strong>
                   </span>
                 </div>

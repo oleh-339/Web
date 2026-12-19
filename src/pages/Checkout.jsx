@@ -5,6 +5,7 @@ import { Formik, Form, Field, useFormikContext } from "formik";
 import * as Yup from "yup";
 import { clearCart } from "../redux/actions";
 import FormErrorMessage from "../components/FormErrorMessage";
+import { EMAIL_REGEX } from "../utils/auth";
 import "../css/Checkout.css";
 
 const PROMO_CODES = {
@@ -38,6 +39,10 @@ const checkoutValidationSchema = Yup.object({
   email: Yup.string()
     .trim()
     .email("Введено некоректний формат електронної пошти")
+    .matches(EMAIL_REGEX, {
+      message: "Введено некоректний формат електронної пошти",
+      excludeEmptyString: true,
+    })
     .max(60, "Електронна пошта не може перевищувати 60 символів")
     .required("Електронна пошта є обов'язковою"),
 
@@ -61,6 +66,11 @@ const checkoutValidationSchema = Yup.object({
 
   // Числове поле (не string)
   postOffice: Yup.number()
+    // Порожнє поле вважаємо відсутнім значенням, щоб спрацювало required,
+    // а не typeError (текст на кшталт "abc" все одно дасть typeError)
+    .transform((value, original) =>
+      String(original ?? "").trim() === "" ? undefined : value
+    )
     .typeError("Номер відділення Нової Пошти має бути цілим числом")
     .integer("Номер відділення має бути цілим числом")
     .min(1, "Номер відділення має бути не менше 1")
@@ -95,7 +105,8 @@ const getInitialValues = () => {
   try {
     const savedDraft = sessionStorage.getItem(CHECKOUT_DRAFT_KEY);
     if (savedDraft) {
-      return { ...defaultValues, ...JSON.parse(savedDraft) };
+      // Згоду з офертою з чернетки ніколи не відновлюємо
+      return { ...defaultValues, ...JSON.parse(savedDraft), acceptTerms: false };
     }
   } catch (error) {
     console.error("Помилка читання чернетки форми:", error);
@@ -108,14 +119,16 @@ const FormDraftSaver = () => {
   const { values } = useFormikContext();
 
   useEffect(() => {
-    sessionStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify(values));
+    // Згоду з офертою (acceptTerms) у чернетку не зберігаємо
+    const { acceptTerms, ...draft } = values;
+    sessionStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify(draft));
   }, [values]);
 
   return null;
 };
 
 const Checkout = () => {
-  const cartItems = useSelector((state) => state?.cart?.items ?? state?.items ?? []);
+  const cartItems = useSelector((state) => state.items);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -149,7 +162,7 @@ const Checkout = () => {
     } else {
       setAppliedPromo(null);
       sessionStorage.removeItem(CHECKOUT_PROMO_KEY);
-      setPromoError("Недійсний промокод. Спробуйте IOT2025");
+      setPromoError("Недійсний промокод");
     }
   };
 
@@ -284,7 +297,7 @@ const Checkout = () => {
                         name="email"
                         type="email"
                         autoComplete="email"
-                        placeholder="Oleh.Myshchyshyn.IR.2025@lpnu.ua"
+                        placeholder="name@example.com"
                         className={`form-input ${
                           touched.email && errors.email ? "form-input--error" : ""
                         }`}
@@ -415,11 +428,11 @@ const Checkout = () => {
                 <div key={item.cartItemId} className="checkout-summary-item">
                   <div className="checkout-summary-item__info">
                     <span className="checkout-summary-item__name">
-                      {item.title || item.name}
+                      {item.title}
                     </span>
                     <span className="checkout-summary-item__qty">
                       {item.options?.color || "Obsidian Black"} •{" "}
-                      {item.options?.connectivity || item.options?.kit || "BLE 5.2"} •{" "}
+                      {item.options?.connectivity || "BLE 5.2"} •{" "}
                       {item.quantity} шт.
                     </span>
                   </div>

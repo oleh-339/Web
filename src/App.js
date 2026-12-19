@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute';
@@ -10,7 +11,6 @@ import Checkout from './pages/Checkout';
 import Success from './pages/Success';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import './App.css';
 
 const ProtectedLayout = () => (
   <div className="app-container">

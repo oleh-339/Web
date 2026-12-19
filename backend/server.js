@@ -4,6 +4,19 @@ const cors = require("cors");
 const app = express();
 const PORT = 5000;
 
+// Той самий регулярний вираз, що й на фронтенді (src/utils/auth.js)
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Повертає query-параметр як рядок ("" якщо його немає).
+// Якщо передано не рядок (наприклад, ?search=a&search=b дає масив) — повертає null
+const getQueryString = (value) => {
+  if (value === undefined) return "";
+  return typeof value === "string" ? value : null;
+};
+
+const isNonEmptyString = (value) =>
+  typeof value === "string" && value.trim() !== "";
+
 app.use(cors());
 app.use(express.json());
 
@@ -99,7 +112,12 @@ const users = [
 ];
 
 app.get("/api/products", (req, res) => {
-  const { category, search } = req.query;
+  const category = getQueryString(req.query.category);
+  const search = getQueryString(req.query.search);
+
+  if (category === null || search === null) {
+    return res.status(400).json({ message: "Некоректні параметри запиту" });
+  }
 
   setTimeout(() => {
     let result = products;
@@ -138,13 +156,26 @@ app.get("/api/products/:id", (req, res) => {
 
 // Реєстрація користувача
 app.post("/api/register", (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password } = req.body || {};
+
+  // Перевірка типів і формату виконується ДО setTimeout,
+  // інакше помилка всередині таймера могла б завершити роботу сервера
+  if (
+    !isNonEmptyString(name) ||
+    !isNonEmptyString(email) ||
+    typeof password !== "string" ||
+    password === ""
+  ) {
+    return res.status(400).json({ message: "Усі поля є обов'язковими" });
+  }
+
+  if (!EMAIL_REGEX.test(email.trim())) {
+    return res
+      .status(400)
+      .json({ message: "Введено некоректний формат електронної пошти" });
+  }
 
   setTimeout(() => {
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: "Усі поля є обов'язковими" });
-    }
-
     const normalizedEmail = email.trim().toLowerCase();
     const existingUser = users.find(
       (u) => u.email.toLowerCase() === normalizedEmail,
@@ -178,13 +209,13 @@ app.post("/api/register", (req, res) => {
 
 // Вхід користувача
 app.post("/api/login", (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
+
+  if (!isNonEmptyString(email) || typeof password !== "string" || password === "") {
+    return res.status(400).json({ message: "Введіть email та пароль" });
+  }
 
   setTimeout(() => {
-    if (!email || !password) {
-      return res.status(400).json({ message: "Введіть email та пароль" });
-    }
-
     const normalizedEmail = email.trim().toLowerCase();
     const user = users.find(
       (u) =>

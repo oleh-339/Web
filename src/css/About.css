@@ -1,5 +1,6 @@
 /* Секція "Про нас" із градієнтним фоном */
 .about-section {
+  scroll-margin-top: 80px; /* щоб липка шапка не закривала заголовок при переході до #about */
   padding: 60px 40px;
   background: var(--bg);
   border-top: 1px solid var(--border);
@@ -60,4 +61,38 @@
   font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 50px 24px;
+  }
+
+  .about-grid {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    scroll-margin-top: 100px;
+    padding: 40px 16px;
+  }
+
+  .about-header {
+    margin-bottom: 24px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-card {
+    padding: 20px;
+  }
+
+  .about-card h3 {
+    font-size: 20px;
+  }
 }

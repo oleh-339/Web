@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Formik, Form, Field } from 'formik';
 import * as Yup from 'yup';
 import { registerUser } from '../api/authApi';
-import { saveAuthUser } from '../utils/auth';
+import { EMAIL_REGEX, saveAuthUser } from '../utils/auth';
 import FormErrorMessage from '../components/FormErrorMessage';
 import '../css/Checkout.css';
 import '../css/Auth.css';
@@ -17,6 +17,10 @@ const registerValidationSchema = Yup.object({
   email: Yup.string()
     .trim()
     .email('Введено некоректний формат електронної пошти')
+    .matches(EMAIL_REGEX, {
+      message: 'Введено некоректний формат електронної пошти',
+      excludeEmptyString: true,
+    })
     .required("Електронна пошта є обов'язковою"),
   password: Yup.string()
     .min(6, 'Пароль повинен містити щонайменше 6 символів')

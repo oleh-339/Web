@@ -78,3 +78,42 @@
   color: var(--muted);
   justify-self: end;
 }
+
+@media (max-width: 900px) {
+  .footer {
+    padding: 16px 20px;
+  }
+
+  .footer-socials {
+    gap: 12px;
+  }
+
+  .footer-copyright {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 24px 16px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-socials,
+  .footer-copyright {
+    justify-self: center;
+  }
+
+  .footer-socials {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}

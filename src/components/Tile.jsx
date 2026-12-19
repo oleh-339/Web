@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart, removeFromCart } from '../redux/actions';
+import PrimaryButton from './PrimaryButton';
 import '../css/TileSection.css';
 
 const DEFAULT_CONNECTIVITY = 'BLE 5.2';
@@ -64,6 +65,7 @@ const Tile = ({ product }) => {
           alt={`${product.title} — ${selectedVariant.name}`}
           className="product-img"
           onError={(e) => {
+            e.currentTarget.onerror = null;
             e.currentTarget.src = product.image;
           }}
         />
@@ -99,14 +101,13 @@ const Tile = ({ product }) => {
             <span>{product.price} UAH</span>
           </div>
 
-          <button
-            type="button"
+          <PrimaryButton
             disabled={!isAvailable}
             onClick={handleCartToggle}
             className={`card-buy-btn ${!isAvailable ? 'disabled' : ''} ${isInCart ? 'added' : ''}`}
           >
             {!isAvailable ? 'Немає в наявності' : isInCart ? '✓ Додано в кошик' : 'Купити'}
-          </button>
+          </PrimaryButton>
         </div>
       </div>
     </div>

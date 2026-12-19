@@ -9,7 +9,8 @@ import {
 const loadCartFromStorage = () => {
   try {
     const saved = localStorage.getItem('neuroedge_cart');
-    return saved ? JSON.parse(saved) : [];
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch (error) {
     console.error('Помилка читання кошика з localStorage:', error);
     return [];
@@ -28,18 +29,18 @@ const cartReducer = (state = initialState, action) => {
       const connectivity = options.connectivity || 'BLE 5.2';
       const cartItemId = `${product.id}_${color}_${connectivity}`;
 
-      const existingIndex = state.items.findIndex(
+      // Якщо така позиція вже є в кошику — нічого не змінюємо
+      // (видалення виконує окрема дія removeFromCart)
+      const alreadyInCart = state.items.some(
         (item) => item.cartItemId === cartItemId
       );
 
-      if (existingIndex !== -1) {
-        return {
-          ...state,
-          items: state.items.filter((item) => item.cartItemId !== cartItemId),
-        };
+      if (alreadyInCart) {
+        return state;
       }
 
-      const priceOffset = connectivity === 'BLE + Wi-Fi Direct' ? 500 : 0;
+      // Націнку за обраний модуль зв'язку передає сторінка товару
+      const priceOffset = options.priceOffset || 0;
       const finalPrice = product.price + priceOffset;
 
       const newItem = {

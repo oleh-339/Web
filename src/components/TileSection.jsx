@@ -1,7 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Tile from './Tile';
 import Loader from './Loader';
+import Select from './Select';
 import { fetchProducts } from '../api/productsApi';
+
+const CATEGORY_OPTIONS = [
+  { value: 'All', label: 'Всі категорії' },
+  { value: 'Wearable EMG', label: 'Wearable EMG' },
+  { value: 'Development Kit', label: 'Development Kit' },
+];
 
 const TileSection = () => {
   const [products, setProducts] = useState([]);
@@ -9,8 +16,6 @@ const TileSection = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  const categories = ['All', 'Wearable EMG', 'Development Kit'];
 
   useEffect(() => {
     let isActive = true;
@@ -56,20 +61,16 @@ const TileSection = () => {
           className="catalog-search-input"
         />
 
-        <select
+        <Select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
+          options={CATEGORY_OPTIONS}
           className="catalog-select"
-        >
-          {categories.map((cat, index) => (
-            <option key={index} value={cat} style={{ background: 'var(--panel)' }}>
-              {cat === 'All' ? 'Всі категорії' : cat}
-            </option>
-          ))}
-        </select>
+        />
       </div>
 
-      {loading ? (
+      {/* Повний лоадер — лише коли списку ще немає (перше завантаження) */}
+      {loading && products.length === 0 ? (
         <Loader />
       ) : error ? (
         <p style={{ textAlign: 'center', color: '#ff6b6b', fontSize: '18px', marginTop: '40px' }}>

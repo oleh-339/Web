@@ -48,7 +48,7 @@ const Hero = () => {
 
                 <div className="hero-video-wrapper">
                     <div className="phone-mockup">
-                        <video className="hero-video" autoPlay loop muted playsInline>
+                        <video className="hero-video" autoPlay loop muted playsInline preload="metadata">
                             <source src="/images/neuroedge-demo.mp4" type="video/mp4" />
                         </video>
                     </div>

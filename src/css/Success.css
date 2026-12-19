@@ -109,3 +109,44 @@
 .success-btn-secondary:hover {
   transform: translateY(-2px);
 }
+
+@media (max-width: 560px) {
+  .success-page {
+    padding: 24px 14px;
+  }
+
+  .success-card {
+    padding: 28px 18px;
+    border-radius: 16px;
+  }
+
+  .success-badge {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+
+  .success-title {
+    font-size: 1.45rem;
+  }
+
+  .success-details {
+    padding: 14px;
+  }
+
+  .success-details__row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .success-actions {
+    flex-direction: column;
+  }
+
+  .success-btn-primary,
+  .success-btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}

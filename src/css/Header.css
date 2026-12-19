@@ -25,6 +25,7 @@
   font-size: 13px;
   color: var(--muted);
   max-width: 180px;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -41,6 +42,8 @@
   cursor: pointer;
   font-weight: 700;
   letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s;
 }
 
@@ -93,6 +96,7 @@
   text-transform: uppercase;
   position: relative;
   padding: 6px 0;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
@@ -132,6 +136,8 @@
   cursor: pointer;
   font-weight: 700;
   letter-spacing: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s;
 }
 
@@ -139,4 +145,91 @@
 .cart-btn:hover {
   border-color: var(--green);
   box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+}
+
+/* Проміжні екрани та ноутбуки: прибираємо зайву порожнечу біля логотипу */
+@media (max-width: 1200px) {
+  .header {
+    grid-template-columns: auto 1fr auto;
+    padding: 12px 24px;
+    gap: 16px;
+  }
+
+  .nav a {
+    margin: 0 10px;
+    font-size: 16px;
+  }
+}
+
+/* Вузькі ноутбуки та планшети: ховаємо email */
+@media (max-width: 900px) {
+  .header {
+    padding: 12px 20px;
+  }
+
+  .header-user-email {
+    display: none;
+  }
+
+  .nav a {
+    margin: 0 8px;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Планшети та телефони: компактна двоповерхова шапка */
+@media (max-width: 768px) {
+  .header {
+    grid-template-columns: auto 1fr;
+    height: auto;
+    padding: 8px 14px;
+    row-gap: 6px;
+    column-gap: 10px;
+    background: rgba(20, 15, 36, 0.96);
+  }
+
+  .logo-link,
+  .logo-wrapper {
+    height: auto;
+  }
+
+  .logo-link {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .logo-img {
+    height: 32px;
+  }
+
+  .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 6px;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .nav a {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 2px 0;
+  }
+
+  .cart-btn,
+  .logout-btn {
+    font-size: 13px;
+    padding: 6px 10px;
+    letter-spacing: 0.5px;
+  }
 }

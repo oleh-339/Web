@@ -138,3 +138,75 @@
   object-fit: cover;
   display: block;
 }
+
+/* Планшети: одна колонка по центру, фічі ще у 2 ряди */
+@media (max-width: 900px) {
+  .hero {
+    padding: 28px 16px 40px;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-text {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .hero-badge {
+    margin-bottom: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(24px, 7vw, 32px);
+    overflow-wrap: break-word;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+    margin: 0 auto 20px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .features-grid {
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .phone-mockup {
+    max-width: 260px;
+    border-radius: 22px;
+  }
+}
+
+/* Телефони: фічі в 1 колонку, кнопка на всю ширину */
+@media (max-width: 540px) {
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-btn-catalog {
+    width: 100%;
+    text-align: center;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .feature-card {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .phone-mockup {
+    max-width: 240px;
+  }
+}

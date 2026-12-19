@@ -166,3 +166,36 @@
   margin: 26px 0 22px;
   color: var(--green);
 }
+
+@media (max-width: 768px) {
+  .item-page {
+    padding: 32px 16px 48px;
+  }
+
+  .item-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .item-grid > * {
+    min-width: 0;
+  }
+
+  .item-title {
+    font-size: 24px;
+    overflow-wrap: break-word;
+  }
+
+  .item-description {
+    font-size: 15px;
+  }
+
+  .connectivity-options {
+    flex-wrap: wrap;
+  }
+
+  .connectivity-btn::after {
+    max-width: calc(100vw - 48px);
+    white-space: normal;
+  }
+}
